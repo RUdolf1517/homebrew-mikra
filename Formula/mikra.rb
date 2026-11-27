@@ -1,13 +1,13 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.1.0/mikra-v0.1.0-macos-arm64.tar.gz"
-  version "0.1.0"
-  sha256 "b0e5b80741aba1ccc0d229af2f9fa4c12097dcf04de38084bc0addabe389cdcf"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.2.0/mikra-v0.2.0-macos-arm64.tar.gz"
+  version "0.2.0"
+  sha256 "5f9b9a94435fba8cf0ff5672b09126168fdcec654262300318ca1ee3f108f76f"
   license "MIT"
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :sequoia
 
   def install
     libexec.install "mikra"
@@ -36,6 +36,7 @@ class Mikra < Formula
 
       Run `mikra check` to verify audio, then start `mikra`.
       Press Ctrl+Option+Space to open the input panel.
+      Press F2 for settings and F3 to monitor the virtual microphone.
 
       The example configuration is at:
         #{pkgshare}/config.conf.example
@@ -43,7 +44,7 @@ class Mikra < Formula
   end
 
   test do
-    assert_match "Usage: mikra", shell_output("#{bin}/mikra --help")
+    assert_equal "mikra #{version}", shell_output("#{bin}/mikra --version").strip
 
     ENV["XDG_CONFIG_HOME"] = (testpath/"config").to_s
     ENV["XDG_DATA_HOME"] = (testpath/"data").to_s

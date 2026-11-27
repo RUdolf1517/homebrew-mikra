@@ -1,6 +1,6 @@
 # Homebrew tap для Mikra
 
-[Mikra](https://github.com/RUdolf1517/Mikra) озвучивает введённый текст через виртуальный микрофон. Формула устанавливает готовый бинарник для macOS на Apple Silicon и словари русского и английского языков.
+[Mikra](https://github.com/RUdolf1517/Mikra) озвучивает введённый текст через виртуальный микрофон. Формула устанавливает готовый бинарник для macOS 15 и новее на Apple Silicon и словари русского и английского языков.
 
 ```sh
 brew tap RUdolf1517/mikra
@@ -18,7 +18,7 @@ mikra check
 mikra
 ```
 
-Выберите **BlackHole 2ch** как микрофон в приложении связи. `Ctrl+Option+Space` открывает окно Mikra.
+Выберите **BlackHole 2ch** как микрофон в приложении связи. `Ctrl+Option+Space` открывает окно Mikra, `F2` — настройки, `F3` — прослушивание виртуального микрофона.
 
 Пример конфига находится в `$(brew --prefix mikra)/share/mikra/config.conf.example`. Чтобы изменить настройки, скопируйте его в `~/.config/mikra/config.conf`. Mikra подхватит пользовательские словари из `~/.local/share/mikra`, если этот каталог создан. Поддерживаются `XDG_CONFIG_HOME` и `XDG_DATA_HOME`.
 
