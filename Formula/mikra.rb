@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.2.0/mikra-v0.2.0-macos-arm64.tar.gz"
-  version "0.2.0"
-  sha256 "5f9b9a94435fba8cf0ff5672b09126168fdcec654262300318ca1ee3f108f76f"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.3.0/mikra-v0.3.0-macos-arm64.tar.gz"
+  version "0.3.0"
+  sha256 "706d3f9a6297b4285f8e5b1ce7721902cf84ff344a3a6cf63cf78f56e844f898"
   license "MIT"
 
   depends_on arch: :arm64
@@ -36,7 +36,7 @@ class Mikra < Formula
 
       Run `mikra check` to verify audio, then start `mikra`.
       Press Ctrl+Option+Space to open the input panel.
-      Press F2 for settings and F3 to monitor the virtual microphone.
+      Edit config.conf for settings. Press F3 to monitor the virtual microphone.
 
       The example configuration is at:
         #{pkgshare}/config.conf.example
