@@ -1,0 +1,61 @@
+class Mikra < Formula
+  desc "Type text to speak through a virtual microphone"
+  homepage "https://github.com/RUdolf1517/Mikra"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.1.0/mikra-v0.1.0-macos-arm64.tar.gz"
+  version "0.1.0"
+  sha256 "b0e5b80741aba1ccc0d229af2f9fa4c12097dcf04de38084bc0addabe389cdcf"
+  license "MIT"
+
+  depends_on arch: :arm64
+  depends_on :macos
+
+  def install
+    libexec.install "mikra"
+    pkgshare.install "data/en.txt", "data/ru.txt", "data/phrases.txt"
+    pkgshare.install "packaging/config.conf" => "config.conf.example"
+    doc.install "README.md", "data/ATTRIBUTION.md"
+
+    (bin/"mikra").write <<~SH
+      #!/bin/sh
+      case "${XDG_DATA_HOME:-}" in
+        /*) mikra_data_home="$XDG_DATA_HOME" ;;
+        *) mikra_data_home="$HOME/.local/share" ;;
+      esac
+      if [ ! -d "$mikra_data_home/mikra" ]; then
+        export XDG_DATA_HOME="#{share}"
+      fi
+      exec "#{libexec}/mikra" "$@"
+    SH
+    chmod 0755, bin/"mikra"
+  end
+
+  def caveats
+    <<~EOS
+      For virtual microphone output, install the BlackHole 2ch driver:
+        brew install --cask blackhole-2ch
+
+      Run `mikra check` to verify audio, then start `mikra`.
+      Press Ctrl+Option+Space to open the input panel.
+
+      The example configuration is at:
+        #{pkgshare}/config.conf.example
+    EOS
+  end
+
+  test do
+    assert_match "Usage: mikra", shell_output("#{bin}/mikra --help")
+
+    ENV["XDG_CONFIG_HOME"] = (testpath/"config").to_s
+    ENV["XDG_DATA_HOME"] = (testpath/"data").to_s
+    config_dir = testpath/"config/mikra"
+    config_dir.mkpath
+    (config_dir/"config.conf").write("audio_device = Mikra test unavailable device\n")
+    check = "#{bin}/mikra check 2>&1"
+    assert_match "Data directory: #{pkgshare}", shell_output(check, 1)
+
+    user_data = testpath/"data/mikra"
+    user_data.mkpath
+    %w[en.txt ru.txt phrases.txt].each { |name| cp pkgshare/name, user_data }
+    assert_match "Data directory: #{user_data}", shell_output(check, 1)
+  end
+end
