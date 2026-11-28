@@ -21,6 +21,6 @@ mikra
 
 Выберите **BlackHole 2ch** как микрофон в приложении связи. `Ctrl+Option+Space` открывает окно Mikra, `Cmd+,` (или `mikra settings`) — настройки в редакторе, `F3` — прослушивание виртуального микрофона.
 
-При первом открытии настроек Mikra создаёт `~/.config/mikra/config.conf` из шаблона `$(brew --prefix mikra)/share/mikra/config.conf.example`. Mikra подхватит пользовательские словари из `~/.local/share/mikra`, если этот каталог создан. Поддерживаются `XDG_CONFIG_HOME` и `XDG_DATA_HOME`.
+При первом открытии настроек Mikra создаёт `~/.config/mikra/config.conf` из шаблона `$(brew --prefix mikra)/share/mikra/config.conf.example`. В нём же задаются готовые фразы `phrase.*` и триггеры `trigger.*`. Mikra подхватит пользовательские словари из `~/.local/share/mikra`, если этот каталог создан. Поддерживаются `XDG_CONFIG_HOME` и `XDG_DATA_HOME`.
 
 Инструкции для Fedora x86_64 и подробная настройка Mikra находятся в [основном репозитории](https://github.com/RUdolf1517/Mikra#install).
