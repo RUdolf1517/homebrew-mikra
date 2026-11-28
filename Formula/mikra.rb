@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.3.0/mikra-v0.3.0-macos-arm64.tar.gz"
-  version "0.3.0"
-  sha256 "706d3f9a6297b4285f8e5b1ce7721902cf84ff344a3a6cf63cf78f56e844f898"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.0/mikra-v0.4.0-macos-arm64.tar.gz"
+  version "0.4.0"
+  sha256 "652b9a8ec80ce8ac8cebc203ef94acbb4e8c0ebe704eb27d73fa8ad58019a94a"
   license "MIT"
 
   depends_on arch: :arm64
@@ -34,9 +34,13 @@ class Mikra < Formula
       For virtual microphone output, install the BlackHole 2ch driver:
         brew install --cask blackhole-2ch
 
+      Download the default voices (Yuri and Daniel):
+        mikra voices install
+
       Run `mikra check` to verify audio, then start `mikra`.
       Press Ctrl+Option+Space to open the input panel.
-      Edit config.conf for settings. Press F3 to monitor the virtual microphone.
+      Press Cmd+, (or run `mikra settings`) to open config.conf in your editor.
+      Press F3 to monitor the virtual microphone.
 
       The example configuration is at:
         #{pkgshare}/config.conf.example
@@ -45,6 +49,7 @@ class Mikra < Formula
 
   test do
     assert_equal "mikra #{version}", shell_output("#{bin}/mikra --version").strip
+    assert_match "Mikra #{version}", shell_output("#{bin}/mikra --info")
 
     ENV["XDG_CONFIG_HOME"] = (testpath/"config").to_s
     ENV["XDG_DATA_HOME"] = (testpath/"data").to_s
