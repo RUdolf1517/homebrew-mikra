@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.1/mikra-v0.4.1-macos-arm64.tar.gz"
-  version "0.4.1"
-  sha256 "d7bdfff2876eb186e06ccdcd809ad80d9d38cfb23dfb7b68b8d8d684388318e6"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.2/mikra-v0.4.2-macos-arm64.tar.gz"
+  version "0.4.2"
+  sha256 "7fa45e23cb11a581179e056a2bce85fc15b9df69190fa8a70007d74cffbe5f1a"
   license "MIT"
 
   depends_on arch: :arm64
