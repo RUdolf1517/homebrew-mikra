@@ -1,0 +1,47 @@
+name: brew test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Ruby syntax
+        run: ruby -c "$(brew --repository RUdolf1517/mikra)/Formula/mikra.rb"
+
+      - name: brew style
+        run: brew style RUdolf1517/mikra
+
+      - name: brew audit
+        run: brew audit --formula RUdolf1517/mikra/mikra
+
+      - name: Trust the tap formula
+        run: brew trust --formula RUdolf1517/mikra/mikra || true
+
+      - name: brew install
+        run: brew install --formula --verbose RUdolf1517/mikra/mikra
+
+      - name: brew test
+        run: brew test --verbose RUdolf1517/mikra/mikra
+
+      - name: brew linkage
+        run: brew linkage --test RUdolf1517/mikra/mikra
