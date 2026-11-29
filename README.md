@@ -30,6 +30,6 @@ mikra languages install he
 mikra voices install Carmit
 ```
 
-Префикс `>ru`, `>en`, `>he` (а также `>de`, `>es`, `>fr`) в начале строки выбирает язык и голос, сам префикс не произносится. Сетевой перевод выключен по умолчанию: согласие включается командой `mikra translate enable`, состояние показывает `mikra translate`. Синтезированная речь кэшируется в `$XDG_CACHE_HOME/mikra` (по умолчанию `~/.cache/mikra`), управление — `mikra cache`. Поддерживаются `XDG_CONFIG_HOME`, `XDG_DATA_HOME` и `XDG_CACHE_HOME`.
+Префикс `>ru`, `>en`, `>he` (а также `>de`, `>es`, `>fr`) в начале строки выбирает язык и голос, сам префикс не произносится. Сетевой перевод выключен по умолчанию: согласие включается командой `mikra translate enable`, состояние показывает `mikra translate`. Синтезированная речь кэшируется в `$XDG_CACHE_HOME/mikra` (по умолчанию `~/.cache/mikra`), управление — `mikra cache`. Опция `typing_sound = true` в `config.conf` отправляет в виртуальный микрофон тихий сигнал во время набора, чтобы собеседники видели, что вы печатаете (интервал — `typing_interval_secs`). Поддерживаются `XDG_CONFIG_HOME`, `XDG_DATA_HOME` и `XDG_CACHE_HOME`.
 
 Инструкции для Fedora x86_64 и подробная настройка Mikra находятся в [основном репозитории](https://github.com/RUdolf1517/Mikra#install).
