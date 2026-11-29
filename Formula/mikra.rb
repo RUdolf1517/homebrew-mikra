@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.2/mikra-v0.4.2-macos-arm64.tar.gz"
-  version "0.4.2"
-  sha256 "7fa45e23cb11a581179e056a2bce85fc15b9df69190fa8a70007d74cffbe5f1a"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.7/mikra-v0.4.7-macos-arm64.tar.gz"
+  version "0.4.7"
+  sha256 "12255c2aa1b7987a4cfcbb2178c40a5e03824862115ca08e9b927c56f002d9e3"
   license "MIT"
 
   depends_on arch: :arm64
@@ -42,6 +42,16 @@ class Mikra < Formula
       Press Cmd+, (or run `mikra settings`) to open config.conf in your editor.
       Press F3 to monitor the virtual microphone.
 
+      For Hebrew, install the dictionary and the Carmit voice:
+        mikra languages install he
+        mikra voices install Carmit
+
+      Start a line with >ru, >en or >he to speak in that language.
+      Network translation is off by default; to allow it, run:
+        mikra translate enable
+
+      Synthesized speech is cached; run `mikra cache` to inspect it.
+
       The example configuration is at:
         #{pkgshare}/config.conf.example
     EOS
@@ -53,15 +63,20 @@ class Mikra < Formula
 
     ENV["XDG_CONFIG_HOME"] = (testpath/"config").to_s
     ENV["XDG_DATA_HOME"] = (testpath/"data").to_s
+    ENV["XDG_CACHE_HOME"] = (testpath/"cache").to_s
     config_dir = testpath/"config/mikra"
     config_dir.mkpath
     (config_dir/"config.conf").write("audio_device = Mikra test unavailable device\n")
     check = "#{bin}/mikra check 2>&1"
-    assert_match "Data directory: #{pkgshare}", shell_output(check, 1)
+    output = shell_output(check, 1)
+    assert_match "Data directory:  #{pkgshare}", output
+    assert_match "Cache directory: #{testpath}/cache/mikra", output
+    assert_match "Cache directory: #{testpath}/cache/mikra", shell_output("#{bin}/mikra cache")
+    assert_match "Network translation: disabled", shell_output("#{bin}/mikra translate")
 
     user_data = testpath/"data/mikra"
     user_data.mkpath
     %w[en.txt ru.txt phrases.txt].each { |name| cp pkgshare/name, user_data }
-    assert_match "Data directory: #{user_data}", shell_output(check, 1)
+    assert_match "Data directory:  #{user_data}", shell_output(check, 1)
   end
 end
