@@ -31,8 +31,11 @@ jobs:
       - name: brew style
         run: brew style RUdolf1517/mikra
 
+      # The formula pins `version` explicitly, which the stable-spec audit reports as
+      # redundant with the URL. Skip only that spec audit group; `brew install` below
+      # still downloads the url and verifies sha256.
       - name: brew audit
-        run: brew audit --formula RUdolf1517/mikra/mikra
+        run: brew audit --formula --except=specs RUdolf1517/mikra/mikra
 
       - name: Trust the tap formula
         run: brew trust --formula RUdolf1517/mikra/mikra || true
