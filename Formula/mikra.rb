@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.8/mikra-v0.4.8-macos-arm64.tar.gz"
-  version "0.4.8"
-  sha256 "8cc6a4fadc5f4dbae6ce2eabe8d522f198f648e4f2dc8b63b9c10d7023af03ab"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.9/mikra-v0.4.9-macos-arm64.tar.gz"
+  version "0.4.9"
+  sha256 "4372427da6a5a68e76eb8dd0cdb73e767dac56350f7c2494cd0bfc09f8bbdb9f"
   license "MIT"
 
   depends_on arch: :arm64
@@ -51,8 +51,9 @@ class Mikra < Formula
         mikra translate enable
 
       Synthesized speech is cached; run `mikra cache` to inspect it.
-      Set `typing_sound = true` in config.conf to send a soft typing cue
-      into the virtual microphone while you type.
+      To send a soft typing cue into the virtual microphone while you type:
+        mikra typing enable
+      Run `mikra typing test` to hear it, `mikra typing disable` to turn it off.
 
       The example configuration is at:
         #{pkgshare}/config.conf.example
@@ -75,6 +76,7 @@ class Mikra < Formula
     assert_match "Cache directory: #{testpath}/cache/mikra", output
     assert_match "Cache directory: #{testpath}/cache/mikra", shell_output("#{bin}/mikra cache")
     assert_match "Network translation: disabled", shell_output("#{bin}/mikra translate")
+    assert_match "Typing indicator: disabled", shell_output("#{bin}/mikra typing")
 
     user_data = testpath/"data/mikra"
     user_data.mkpath
