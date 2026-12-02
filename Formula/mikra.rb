@@ -1,9 +1,9 @@
 class Mikra < Formula
   desc "Type text to speak through a virtual microphone"
   homepage "https://github.com/RUdolf1517/Mikra"
-  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.4.10/mikra-v0.4.10-macos-arm64.tar.gz"
-  version "0.4.10"
-  sha256 "703aeca058dd0cf6627dcdf1734c8ac06812ce937c2f506cee62c92e38756ad4"
+  url "https://github.com/RUdolf1517/Mikra/releases/download/v0.5.0/mikra-v0.5.0-macos-arm64.tar.gz"
+  version "0.5.0"
+  sha256 "879781921a54cec03ac8aca94b51b59cb04a9ba0d5bda59514e0db43c500892b"
   license "MIT"
 
   depends_on arch: :arm64
@@ -51,7 +51,7 @@ class Mikra < Formula
         mikra translate enable
 
       Synthesized speech is cached; run `mikra cache` to inspect it.
-      To send a soft typing cue into the virtual microphone while you type:
+      To send a quiet click for each typed character into the virtual microphone while you type:
         mikra typing enable
       Run `mikra typing test` to hear it, `mikra typing disable` to turn it off.
 
